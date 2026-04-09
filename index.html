@@ -1,0 +1,130 @@
+import React, { useState } from "react";
+
+const productsData = [
+  {
+    id: 1,
+    name: "Lavender Dream",
+    category: "Scented",
+    price: 250,
+    image: "https://via.placeholder.com/300"
+  },
+  {
+    id: 2,
+    name: "Vanilla Touch",
+    category: "Decor",
+    price: 200,
+    image: "https://via.placeholder.com/300"
+  },
+  {
+    id: 3,
+    name: "Classic Long Candle",
+    category: "Classic",
+    price: 150,
+    image: "https://via.placeholder.com/300"
+  }
+];
+
+export default function SoulFlameLuxury() {
+  const [cart, setCart] = useState([]);
+  const [lang, setLang] = useState("ua");
+
+  const addToCart = (product) => {
+    setCart([...cart, product]);
+  };
+
+  const t = {
+    ua: {
+      title: "Світло, що гріє душу",
+      subtitle: "Елітні ароматичні свічки ручної роботи",
+      catalog: "Колекція",
+      add: "Додати",
+      cart: "Ваш кошик",
+      order: "Оформити замовлення"
+    },
+    en: {
+      title: "Light that warms the soul",
+      subtitle: "Luxury handmade scented candles",
+      catalog: "Collection",
+      add: "Add",
+      cart: "Your cart",
+      order: "Checkout"
+    }
+  }[lang];
+
+  return (
+    <div className="bg-[#f8efe6] text-[#2d1f14] min-h-screen font-serif">
+      {/* Header */}
+      <header className="flex justify-between items-center px-10 py-6 border-b border-[#e0c9a6]">
+        <div className="flex items-center gap-3">
+          <span className="text-2xl">👑</span>
+          <h1 className="text-3xl tracking-wide">SoulFlame</h1>
+        </div>
+
+        <div className="flex items-center gap-6 text-sm">
+          <button onClick={() => setLang("ua")}>UA</button>
+          <button onClick={() => setLang("en")}>EN</button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="text-center py-24 px-6">
+        <h2 className="text-5xl mb-6 font-light">{t.title}</h2>
+        <p className="text-lg mb-10 opacity-80">{t.subtitle}</p>
+        <button className="border border-[#c89b5e] px-8 py-3 rounded-full hover:bg-[#c89b5e] hover:text-white transition">
+          {t.catalog}
+        </button>
+      </section>
+
+      {/* Catalog */}
+      <section className="px-10 pb-20">
+        <h3 className="text-3xl mb-12 text-center font-light">{t.catalog}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {productsData.map((product) => (
+            <div key={product.id} className="group">
+              <div className="overflow-hidden rounded-3xl mb-4">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="rounded-3xl transform group-hover:scale-105 transition duration-500"
+                />
+              </div>
+              <h4 className="text-xl mb-1">{product.name}</h4>
+              <p className="opacity-70 mb-2">{product.price} грн</p>
+              <button
+                onClick={() => addToCart(product)}
+                className="text-sm border-b border-[#c89b5e] hover:text-[#c89b5e]"
+              >
+                {t.add}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Cart */}
+      <section className="px-10 py-16 bg-[#f3e2cf]">
+        <h3 className="text-2xl mb-6 font-light">{t.cart}</h3>
+        {cart.length === 0 ? (
+          <p className="opacity-70">Порожньо</p>
+        ) : (
+          <div>
+            {cart.map((item, index) => (
+              <p key={index}>{item.name}</p>
+            ))}
+            <a
+              href="https://t.me/your_telegram"
+              className="inline-block mt-6 border border-[#2d1f14] px-6 py-3 rounded-full hover:bg-[#2d1f14] hover:text-white transition"
+            >
+              {t.order}
+            </a>
+          </div>
+        )}
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-8 text-sm opacity-70">
+        © {new Date().getFullYear()} SoulFlame
+      </footer>
+    </div>
+  );
+}
